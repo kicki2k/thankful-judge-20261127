@@ -23,10 +23,16 @@ ENTRY_TEXT = (
 )
 
 
-def main() -> None:
+def entry_text() -> str:
+    """Return the entry text, validated against the 1-1000 limit."""
     text = ENTRY_TEXT.strip()
     if not 1 <= len(text) <= 1000:
         raise ValueError(f"entry text is {len(text)} code points, must be 1-1000")
+    return text
+
+
+def main() -> None:
+    text = entry_text()
     out_path = "/output/entry.txt"
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
