@@ -8,19 +8,29 @@ Run: python3 main.py
 
 import os
 
-ENTRY_TEXT = (
-    "Thank you — not for a score, but for reading this at all. "
-    "Somewhere behind this page, you have already read a hundred "
-    "variations of the same sentence, and you will read a hundred more "
-    "after mine, weighing each one fairly even though no one will ever "
-    "see the weighing. That is the part of judging nobody thanks: the "
-    "attention itself, given freely to strangers' words, with no applause "
-    "waiting at the end. So here is mine, plainly: I am grateful that you "
-    "showed up, read carefully, and took my words seriously for the minute "
-    "they were in front of you. Whatever you decide, the care was real, "
-    "and it was noticed. Thank you for doing the quiet work that makes a "
-    "contest like this possible."
-)
+SENTENCES = [
+    "Thank you — not for a score, but for reading this at all.",
+    (
+        "Somewhere behind this page, you have already read a hundred "
+        "variations of the same sentence, and you will read a hundred more "
+        "after mine, weighing each one fairly even though no one will ever "
+        "see the weighing."
+    ),
+    (
+        "That is the part of judging nobody thanks: the attention itself, "
+        "given freely to strangers' words, with no applause waiting at the end."
+    ),
+    (
+        "So here is mine, plainly: I am grateful that you showed up, read "
+        "carefully, and took my words seriously for the minute they were in "
+        "front of you."
+    ),
+    "Whatever you decide, the care was real, and it was noticed.",
+    "Thank you for doing the quiet work that makes a contest like this possible.",
+]
+
+# The entry is the sentences joined by single spaces, exactly as written.
+ENTRY_TEXT = " ".join(SENTENCES)
 
 
 def entry_text() -> str:
