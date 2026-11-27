@@ -41,12 +41,17 @@ def entry_text() -> str:
     return text
 
 
-def main() -> None:
-    text = entry_text()
-    out_path = "/output/entry.txt"
+def write_entry(text: str, out_path: str = "/output/entry.txt") -> str:
+    """Write the entry text (plus a trailing newline) as UTF-8."""
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(text + "\n")
+    return out_path
+
+
+def main() -> None:
+    text = entry_text()
+    out_path = write_entry(text)
     print(f"wrote {len(text)} code points to {out_path}")
 
 
